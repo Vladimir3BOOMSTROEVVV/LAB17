@@ -11,7 +11,7 @@ int main(void) {
     double* ptr_array;
     int size;
 
-    printf("Введите размер массива: ");
+    printf("задание 1 Введите размер массива: ");
     if (scanf("%d", &size) != 1 || size <= 0) {
         printf("Ошибка: некорректный размер массива.\n");
         return -1;
@@ -49,8 +49,8 @@ int main(void) {
         printf("Ошибка: индексы выходят за границы [0, %d].\n", size - 1);
     }
     else {
-        double maxRes = findMaxInRange(ptr_array, size, K, M);
-        printf("Максимальное значение в интервале [%d, %d] = %.2lf\n", K, M, maxRes);
+        double sumRes = sum_elements(ptr_array + K, ptr_array + M);
+        printf("Сумма элементов на интервале [%d, %d] = %.2lf\n", K, M, sumRes);
     }
     printf("\nДЗ 13 среднее без минимального значения \n");
     double avgRes = averageWithoutMin(ptr_array, size);
@@ -66,7 +66,7 @@ int main(void) {
         printf("Ошибка: индексы выходят за границы [0, %d].\n", size - 1);
     }
     else {
-        double sumRes = sum_elements(ptr_array, begin, end);
+        double sumRes = sum_elements(ptr_array + begin, ptr_array + end);
         printf("Сумма элементов на интервале [%d, %d] = %.2lf\n", begin, end, sumRes);
     }
     printf("\nзадание 2.2 поиск элемента\n");
@@ -100,11 +100,11 @@ int main(void) {
     }
 
     printf("\nЗадание 3.2 вставка -999 после каждого k-го элемента\n");
-    if (size > 0) {
+    if(size > 0) {
         int k_ins;
         printf("Введите k (k >= 1): ");
         if (scanf("%d", &k_ins) == 1 && k_ins >= 1) {
-            size = insert_after_each_k(&ptr_array, size, k_ins, -999.0);
+            ptr_array = insert_after_each_k(ptr_array, &size, k_ins, -999.0);
             printf("Массив после вставки -999 после каждого %d-го элемента:\n", k_ins);
             put_elements(ptr_array, size);
         }
