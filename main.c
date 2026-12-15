@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <locale.h>
 #include "arrays.h"
+#include <math.h>
 
 int main(void) {
     setlocale(LC_CTYPE, "RUS");
@@ -37,7 +38,7 @@ int main(void) {
     printf("\nНовый массив (каждый второй элемент увеличен на 1):\n");
     put_elements(calc_array, size);
 
-    printf("\n--- ДЗ 14: максимум в интервале [K, M] ---\n");
+    printf("\nДЗ 14 максимум в интервале [K, M]\n");
     int K, M;
     printf("Введите индекс K (от 0 до %d): ", size - 1);
     scanf("%d", &K);
@@ -51,12 +52,42 @@ int main(void) {
         double maxRes = findMaxInRange(ptr_array, size, K, M);
         printf("Максимальное значение в интервале [%d, %d] = %.2lf\n", K, M, maxRes);
     }
-
-    printf("\n--- ДЗ 13: среднее без минимального значения ---\n");
+    printf("\nДЗ 13 среднее без минимального значения \n");
     double avgRes = averageWithoutMin(ptr_array, size);
     printf("Среднее арифметическое (кроме минимума) = %.2lf\n", avgRes);
 
-    printf("\n--- Задание 2.1: удаление каждого k-го элемента ---\n");
+    printf("\nзадание 2.1 сумма элементов от begin до end \n");
+    int begin, end;
+    printf("Введите индекс begin (от 0 до %d): ", size - 1);
+    scanf("%d", &begin);
+    printf("Введите индекс end (от 0 до %d): ", size - 1);
+    scanf("%d", &end);
+    if (begin < 0 || begin >= size || end < 0 || end >= size) {
+        printf("Ошибка: индексы выходят за границы [0, %d].\n", size - 1);
+    }
+    else {
+        double sumRes = sum_elements(ptr_array, begin, end);
+        printf("Сумма элементов на интервале [%d, %d] = %.2lf\n", begin, end, sumRes);
+    }
+    printf("\nзадание 2.2 поиск элемента\n");
+    double target;
+    printf("Введите искомое значение элемента: ");
+    if (scanf("%lf", &target) == 1) {
+        int foundIdx = find_element(ptr_array, size, target);
+        if (foundIdx != -1) {
+            printf("Элемент %.2lf найден на индексе %d\n", target, foundIdx);
+        }
+        else {
+            printf("Элемент %.2lf не найден (результат: -1)\n", target);
+        }
+    }
+    printf("\nзадание 2.3 индекс минимального элемента \n");
+    int minIdx = find_min_index(ptr_array, size);
+    if (minIdx != -1) {
+        printf("Индекс минимального элемента: %d (значение = %.2lf)\n", minIdx, ptr_array[minIdx]);
+    }
+
+    printf("\nЗадание 3.1 удаление каждого k-го элемента\n");
     int k_del;
     printf("Введите k (k >= 1): ");
     if (scanf("%d", &k_del) == 1 && k_del >= 1) {
@@ -68,7 +99,7 @@ int main(void) {
         printf("Ошибка: некорректное значение k.\n");
     }
 
-    printf("\n--- Задание 2.2: вставка -999 после каждого k-го элемента ---\n");
+    printf("\nЗадание 3.2 вставка -999 после каждого k-го элемента\n");
     if (size > 0) {
         int k_ins;
         printf("Введите k (k >= 1): ");
