@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "arrays.h"
+#include <math.h>
 
 double calculate(double x) {
     return x * x + 3.0 * x - 1.0;
@@ -92,6 +93,41 @@ double averageWithoutMin(double* ptr_array, int size) {
         return 0.0;
     }
     return sum / count;
+}
+
+double sum_elements(double* ptr_array, int begin, int end) {
+    if (begin > end) {
+        int temp = begin;
+        begin = end;
+        end = temp;
+    }
+    double sum = 0.0;
+    for (int i = begin; i <= end; i++) {
+        sum = sum + ptr_array[i];
+    }
+    return sum;
+}
+
+int find_element(double* ptr_array, int n, double element) {
+    for (int i = 0; i < n; i++) {
+        if (fabs(ptr_array[i] - element) < 0.01) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int find_min_index(double* ptr_array, int n) {
+    if (n <= 0) {
+        return -1;
+    }
+    int min_index = 0;
+    for (int i = 1; i < n; i++) {
+        if (ptr_array[i] < ptr_array[min_index]) {
+            min_index = i;
+        }
+    }
+    return min_index;
 }
 
 int delete_k(double* ptr_arr, int size, int k) {
