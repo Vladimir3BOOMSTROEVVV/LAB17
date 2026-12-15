@@ -1,5 +1,4 @@
 /**
-
  * arrays.h - Заголовочный файл для работы с массивами
  * Функции для работы с одномерными динамическими массивами double
  */
@@ -58,3 +57,43 @@ double findMaxInRange(double* ptr_array, int size, int K, int M);
  * @return среднее арифметическое элементов без минимума (или 0.0, если все элементы равны)
  */
 double averageWithoutMin(double* ptr_array, int size);
+
+/**
+ * Удаление одного элемента массива по индексу k со сдвигом влево
+ * @param ptr_arr указатель на массив
+ * @param size размер массива
+ * @param k индекс удаляемого элемента
+ * @return новый размер массива
+ */
+int delete_k(double* ptr_arr, int size, int k);
+
+/**
+ * Удаление из массива каждого k-го элемента с перераспределением памяти через realloc (Зад. 2.1, вар. 2)
+ * @param ptr_arr указатель на указатель массива
+ * @param size размер массива
+ * @param k шаг удаления (каждый k-й элемент)
+ * @return новый размер массива
+ */
+int delete_each_k(double** ptr_arr, int size, int k);
+
+/**
+ * Вставка элемента value в позицию pos со сдвигом вправо (память должна быть расширена заранее)
+ * @param ptr_arr указатель на массив
+ * @param size текущий размер массива
+ * @param pos индекс позиции вставки
+ * @param value вставляемое значение
+ * @return новый размер массива
+ */
+int insert_at(double* ptr_arr, int size, int pos, double value);
+
+/**
+ * Расширение массива через realloc и вставка значения value после каждого k-го элемента (Зад. 2.2, вар. 2)
+ * @param ptr_arr указатель на указатель массива
+ * @param size размер массива
+ * @param k шаг вставки (после каждого k-го элемента)
+ * @param value вставляемое значение (например, -999.0)
+ * @return новый размер массива
+ */
+int insert_after_each_k(double** ptr_arr, int size, int k, double value);
+
+#endif
