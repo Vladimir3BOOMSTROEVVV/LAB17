@@ -48,25 +48,7 @@ int put_elements(double* ptr_array, int size) {
     return size;
 }
 
-double findMaxInRange(double* ptr_array, int size, int K, int M) {
-    if (K > M) {
-        int temp = K;
-        K = M;
-        M = temp;
-    }
 
-    if (K < 0 || M >= size) {
-        return 0.0;
-    }
-
-    double maxVal = ptr_array[K];
-    for (int i = K + 1; i <= M; i++) {
-        if (ptr_array[i] > maxVal) {
-            maxVal = ptr_array[i];
-        }
-    }
-    return maxVal;
-}
 
 double averageWithoutMin(double* ptr_array, int size) {
     if (size <= 0) {
@@ -95,22 +77,17 @@ double averageWithoutMin(double* ptr_array, int size) {
     return sum / count;
 }
 
-double sum_elements(double* ptr_array, int begin, int end) {
-    if (begin > end) {
-        int temp = begin;
-        begin = end;
-        end = temp;
-    }
+double sum_elements(double* begin,double* end) {
     double sum = 0.0;
-    for (int i = begin; i <= end; i++) {
-        sum = sum + ptr_array[i];
+    for (double* p = begin; p <= end; p++) {
+        sum = sum + *p;
     }
     return sum;
 }
 
 int find_element(double* ptr_array, int n, double element) {
     for (int i = 0; i < n; i++) {
-        if (fabs(ptr_array[i] - element) < 0.01) {
+        if (fabs(ptr_array[i] - element) < 0.009) {
             return i;
         }
     }
@@ -165,26 +142,22 @@ int insert_at(double* ptr_arr, int size, int pos, double value) {
     return size + 1;
 }
 
-int insert_after_each_k(double** ptr_arr, int size, int k, double value) {
-    if (k <= 0 || size <= 0) {
-        return size;
+double* insert_after_each_k(double* ptr_arr, int* size, int k, double value) {
+    if (k <= 0 || *size <= 0) {
+        return ptr_arr;
     }
-
-    int count = size / k;
-    if (count == 0) {
-        return size;
-    }
-
-    int new_size = size + count;
-    double* tmp = (double*)realloc(*ptr_arr, new_size * sizeof(double));
+    int count = *size / k;
+    int new_size = *size + count;
+    double* tmp = (double*)realloc(ptr_arr, new_size * sizeof(double));
     if (tmp == NULL) {
         puts("error");
-        return size;
+        return ptr_arr;
     }
-    *ptr_arr = tmp;
-
+    ptr_arr = tmp;
+    int cur_size = *size;
     for (int pos = count * k; pos >= k; pos -= k) {
-        size = insert_at(*ptr_arr, size, pos, value);
+        cur_size = insert_at(ptr_arr, cur_size, pos, value);
     }
-    return size;
+    *size = cur_size;
+    return ptr_arr;
 }
